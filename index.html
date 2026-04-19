@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast Weather Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body id="appBody" class="weather-shell weather-clear">
+    <main class="page-layout">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <p class="eyebrow">Weather Forecast Application</p>
+                <h1>Plan your day with live weather and a clean 5-day outlook.</h1>
+                <p class="hero-text">
+                    Search by city or use your current location to view temperature,
+                    humidity, wind speed, and a richer forecast experience.
+                </p>
+            </div>
+
+            <div class="status-strip">
+                <span id="statusBadge" class="status-badge">Ready</span>
+                <span id="weatherAlert" class="weather-alert hidden"></span>
+            </div>
+        </section>
+
+        <section class="dashboard-card">
+            <div class="search-panel">
+                <div class="input-group">
+                    <label for="cityInput">Search city</label>
+                    <div class="search-row">
+                        <input
+                            id="cityInput"
+                            type="text"
+                            placeholder="Try Colombo, Delhi, London..."
+                            autocomplete="off"
+                        >
+                        <button id="searchButton" type="button">Search</button>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button id="locationButton" type="button" class="secondary-button">
+                        Use Current Location
+                    </button>
+                    <div class="unit-toggle">
+                        <span>Today's Temp</span>
+                        <button id="unitToggle" type="button" aria-pressed="false">
+                            Switch to &deg;F
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recent-row">
+                    <label for="recentCities">Recent cities</label>
+                    <select id="recentCities">
+                        <option value="">No recent searches yet</option>
+                    </select>
+                </div>
+
+                <div id="messageBox" class="message-box hidden" role="status" aria-live="polite"></div>
+            </div>
+
+            <section class="current-weather">
+                <div class="current-top">
+                    <div>
+                        <p id="currentDate" class="meta-text">Waiting for a search</p>
+                        <h2 id="cityName">Choose a city</h2>
+                        <p id="weatherSummary" class="summary-text">Current conditions will appear here.</p>
+                    </div>
+                    <div class="icon-wrap">
+                        <img id="weatherIcon" src="" alt="" class="hidden">
+                    </div>
+                </div>
+
+                <div class="temperature-row">
+                    <p id="todayTemperature" class="temperature-value">--&deg;C</p>
+                    <div class="detail-chip-grid">
+                        <article class="detail-chip">
+                            <span>Feels like</span>
+                            <strong id="feelsLike">--</strong>
+                        </article>
+                        <article class="detail-chip">
+                            <span>Humidity</span>
+                            <strong id="humidityValue">--</strong>
+                        </article>
+                        <article class="detail-chip">
+                            <span>Wind</span>
+                            <strong id="windValue">--</strong>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast-panel">
+                <div class="section-heading">
+                    <h3>5-Day Forecast</h3>
+                    <p>Midday outlook with temperature, wind, and humidity.</p>
+                </div>
+                <div id="forecastGrid" class="forecast-grid">
+                    <article class="forecast-empty">
+                        Search for a city to load the forecast cards.
+                    </article>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
